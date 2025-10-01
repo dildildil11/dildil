@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Football Player Comparison</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    button { font-size: 20px; margin: 20px; padding: 15px 30px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Who is Better?</h1>
+  <h2 id="matchup"></h2>
+  <button id="player1"></button>
+  <button id="player2"></button>
+  <p id="results"></p>
+
+  <script>
+    const players = ["Haaland", "Isak", "Gyokeres", "Watkins", "Ekitike", "Joao Pedro"];
+    let results = {};
+
+    // pick 2 random different players
+    function getMatchup() {
+      let p1 = players[Math.floor(Math.random() * players.length)];
+      let p2 = players[Math.floor(Math.random() * players.length)];
+      while (p1 === p2) {
+        p2 = players[Math.floor(Math.random() * players.length)];
+      }
+      return [p1, p2];
+    }
+
+    function showMatchup() {
+      let [p1, p2] = getMatchup();
+      document.getElementById("matchup").innerText = `${p1} vs ${p2}`;
+      document.getElementById("player1").innerText = p1;
+      document.getElementById("player2").innerText = p2;
+
+      document.getElementById("player1").onclick = () => recordResult(p1, p2);
+      document.getElementById("player2").onclick = () => recordResult(p2, p1);
+    }
+
+    function recordResult(winner, loser) {
+      if (!results[winner]) results[winner] = 0;
+      results[winner]++;
+      document.getElementById("results").innerText = JSON.stringify(results, null, 2);
+      showMatchup();
+    }
+
+    showMatchup();
+  </script>
+</body>
+</html>
